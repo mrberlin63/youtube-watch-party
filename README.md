@@ -2,6 +2,10 @@
 
 A modular full-stack YouTube Watch Party built for the Intern Assignment.
 
+## Live Application
+
+https://synctube-watch-party-oz45.onrender.com
+
 ## Stack
 
 - React + Vite
