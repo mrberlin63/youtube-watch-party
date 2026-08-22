@@ -1,0 +1,9 @@
+import React from 'react';
+import RoomHeader from '../components/RoomHeader.jsx';
+import VideoPlayer from '../components/VideoPlayer.jsx';
+import RoomSidebar from '../components/RoomSidebar.jsx';
+import Chat from '../components/Chat.jsx';
+
+export default function RoomPage({ connected, room, me, state, currentTime, duration, playerContainerRef, canControl, isHost, copied, copyRoomLink, leaveRoom, setPlayback, seekTo, commitSeek, videoUrl, setVideoUrl, changeVideo, participants, assignRole, removeParticipant, transferHost, chat, chatText, setChatText, sendChat, error, notice }) {
+  return <div className="app-shell room-shell"><RoomHeader connected={connected} roomId={room?.roomId} copied={copied} copyRoomLink={copyRoomLink} leaveRoom={leaveRoom} />{(error || notice) && <div className={`toast ${error ? 'toast-error' : ''}`}>{error || notice}</div>}<main className="room-layout"><section className="watch-column"><VideoPlayer playerContainerRef={playerContainerRef} videoId={state.videoId} currentTime={currentTime} duration={duration} canControl={canControl} playState={state.playState} setPlayback={setPlayback} seekTo={seekTo} commitSeek={commitSeek} role={me?.role} /><div className="video-info"><div><p className="eyebrow">NOW WATCHING</p><h2>{state.videoId ? `YouTube video · ${state.videoId}` : 'Waiting for a video'}</h2></div><span className={`role-badge ${me?.role?.toLowerCase()}`}>{me?.role}</span></div>{canControl && <form className="change-video" onSubmit={changeVideo}><input value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder="Paste a YouTube URL or video ID…" /><button className="primary-btn small" type="submit">Change Video</button></form>}<Chat chat={chat} chatText={chatText} setChatText={setChatText} sendChat={sendChat} /></section><RoomSidebar participants={participants} room={room} isHost={isHost} assignRole={assignRole} removeParticipant={removeParticipant} transferHost={transferHost} /></main></div>;
+}

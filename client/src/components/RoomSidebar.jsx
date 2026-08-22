@@ -1,0 +1,6 @@
+import React from 'react';
+import ParticipantList from './ParticipantList.jsx';
+
+export default function RoomSidebar({ participants, room, isHost, assignRole, removeParticipant, transferHost }) {
+  return <aside className="sidebar"><ParticipantList participants={participants} myUserId={room?.userId} isHost={isHost} assignRole={assignRole} removeParticipant={removeParticipant} transferHost={transferHost} /><div className="side-card permissions-card"><div className="section-title"><h3>Room permissions</h3></div><div className="permission-row"><span>Play / pause</span><strong>Host + Mod</strong></div><div className="permission-row"><span>Seek</span><strong>Host + Mod</strong></div><div className="permission-row"><span>Change video</span><strong>Host + Mod</strong></div><div className="permission-row"><span>Manage roles</span><strong>Host</strong></div><div className="permission-row"><span>Remove users</span><strong>Host</strong></div><div className="permission-row"><span>Transfer host</span><strong>Host</strong></div></div><div className="side-card sync-card"><div className="sync-icon">↯</div><div><strong>Real-time sync</strong><p>Playback events are broadcast through Socket.IO to everyone in this room.</p></div></div></aside>;
+}

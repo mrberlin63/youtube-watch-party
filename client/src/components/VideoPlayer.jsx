@@ -1,0 +1,6 @@
+import React from 'react';
+import { formatTime } from '../utils/constants.js';
+
+export default function VideoPlayer({ playerContainerRef, videoId, currentTime, duration, canControl, playState, setPlayback, seekTo, commitSeek, role }) {
+  return <div className="video-card"><div className="video-frame">{!videoId ? <div className="empty-video"><div className="empty-icon">▶</div><h3>No video selected</h3><p>{canControl ? 'Paste a YouTube link below to start the party.' : 'The host or moderator has not selected a video yet.'}</p></div> : <div ref={playerContainerRef} className="youtube-player" />}</div><div className="controls"><button className="play-control" disabled={!canControl || !videoId} onClick={() => setPlayback(playState === 'playing' ? 'pause' : 'play')}>{playState === 'playing' ? '❚❚' : '▶'}</button><span className="time-label">{formatTime(currentTime)}</span><input className="seekbar" type="range" min="0" max={Math.max(duration, 1)} step="0.1" value={Math.min(currentTime, Math.max(duration, 1))} disabled={!canControl || !videoId} onChange={(e) => seekTo(e.target.value)} onMouseUp={commitSeek} onTouchEnd={commitSeek} /><span className="time-label">{formatTime(duration)}</span><span className="control-role">{canControl ? `${role} controls` : 'Watch only'}</span></div></div>;
+}
